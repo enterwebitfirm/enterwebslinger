@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_gateway_watcher_title">SLINGER GATEWAY WATCHER</string>
+    <string name="widget_gateway_watcher_loading">Querying gateway…</string>
+</resources>

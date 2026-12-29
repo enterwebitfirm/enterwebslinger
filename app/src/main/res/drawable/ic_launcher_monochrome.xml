@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Cyber Shield Hexagon -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24L79,36V58C79,72.5 68.3,83.8 54,88C39.7,83.8 29,72.5 29,58V36L54,24Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFFFF" />
+    <!-- Inner Network Mesh & Signal Bolt -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M56,37L43,56H53L51,73L65,52H55L56,37Z" />
+    <!-- Telemetry Node Accent -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,31a2.5,2.5 0,1 0,0.01 0z" />
+</vector>

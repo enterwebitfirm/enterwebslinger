@@ -1,0 +1,96 @@
+name: Bug Report
+description: Report a bug, crash, UI defect, or protocol failure in Enterweb Slinger.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug in **Enterweb Slinger**.
+        **Security vulnerabilities must NOT be filed here** — report them privately to `privacy@enterweb.in` (see `SECURITY.md`).
+        Always redact credentials, API keys, PSKs, and private keys before pasting logs.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version
+      description: Version name and code (e.g., `1.0.0 (1)` or commit SHA).
+      placeholder: "1.0.0 (1)"
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Android OS / API Level
+      description: "Android version and API level (supported range: Android 14–17 / API 34–37)."
+      placeholder: "Android 17 (API 37)"
+    validations:
+      required: true
+
+  - type: input
+    id: device_model
+    attributes:
+      label: Device Model & Form Factor
+      description: Phone, foldable, tablet, DeX, or emulator model.
+      placeholder: "Pixel 9 Pro / Medium Phone API 37 Emulator"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hub_tool
+    attributes:
+      label: Hub / Area
+      options:
+        - Pulse
+        - Probe
+        - Operate
+        - Defend
+        - AIOps
+        - Auth / Vault
+        - Settings & System
+        - Adaptive Shell / Navigation
+        - Companion Agent (Go)
+        - Build / CI
+    validations:
+      required: true
+
+  - type: input
+    id: tool_name
+    attributes:
+      label: Specific Tool / Screen
+      description: Name of the tool or route where the issue occurred.
+      placeholder: "Multi-Protocol LAN Scanner (pulse_lan_scan)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Clear step-by-step instructions.
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Diagnostic Logs (`/logs`)
+      description: Paste relevant lines from Settings -> Live Diagnostic Logs (verify no secrets are present).
+      render: text
+    validations:
+      required: false

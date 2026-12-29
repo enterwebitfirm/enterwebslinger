@@ -1,0 +1,48 @@
+PROPRIETARY SOFTWARE LICENSE
+
+Copyright (c) 2026 Enterweb. All rights reserved.
+
+Application: Enterweb Slinger (in.enterweb.slinger)
+Publisher:   Enterweb
+Address:     Baliyari, Nawada, Bihar -805103, IN
+Website:     https://enterweb.in/products/enterweb-slinger
+Contact:     privacy@enterweb.in
+
+1. Ownership & Grant of Access
+   The source code, architecture, documentation, user interface designs,
+   branding, trademarks, assets, and compiled binaries comprising Enterweb
+   Slinger (collectively, the "Software") are the confidential and proprietary
+   property of Enterweb.
+
+   Access to this repository is granted solely to authorized Enterweb team
+   members, contractors, and licensees under written agreement with Enterweb.
+
+2. Restrictions
+   Except as expressly authorized in writing by Enterweb, you may not:
+   - Copy, modify, merge, publish, distribute, sublicense, lease, or sell the
+     Software or any portion thereof;
+   - Disclose, publish, mirror, or share repository contents outside authorized
+     Enterweb personnel or private organization infrastructure;
+   - Reverse engineer, decompile, or create derivative works from the Software
+     except where permitted by applicable law;
+   - Use Enterweb trademarks, product names, or visual identity in unauthorized
+     products or services.
+
+3. Third-Party Open-Source Components
+   This Software incorporates and links against third-party open-source and
+   binary SDK components. Those components are NOT covered by this proprietary
+   license and remain governed exclusively by their respective copyright
+   notices and license terms as attributed in the NOTICE file. Certain files
+   in feature/operate/ also carry Apache License 2.0 headers where noted in
+   NOTICE.
+
+4. Disclaimer of Warranty
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+   "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+   LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE, AND NONINFRINGEMENT.
+
+5. Limitation of Liability
+   IN NO EVENT SHALL ENTERWEB BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OR OTHER DEALINGS IN THE SOFTWARE.

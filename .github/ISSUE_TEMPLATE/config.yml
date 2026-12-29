@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure (Private)
+    url: https://github.com/enterwebitfirm/enterwebslinger/blob/main/SECURITY.md
+    about: Do not open public issues for security vulnerabilities. Report privately to privacy@enterweb.in.
+  - name: Privacy Policy
+    url: https://enterweb.in/app-privacy-policy
+    about: Enterweb Slinger local-first privacy policy and data handling disclosures.

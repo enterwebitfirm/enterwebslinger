@@ -1,0 +1,144 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-build-and-test:
+    name: Unit Tests, Release Lint & Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Secret-leak & artifact hygiene check
+        shell: bash
+        run: |
+          set -euo pipefail
+          FAIL=0
+
+          echo "Checking tracked files for signing/binary artifacts..."
+          BAD_FILES="$(git ls-files | grep -E '(^|/)build/|\.(jks|keystore|p12|apk|aab)$|(^|/)keystore\.properties$' || true)"
+          if [ -n "$BAD_FILES" ]; then
+            echo "::error::Forbidden tracked build/signing artifacts detected:"
+            echo "$BAD_FILES"
+            FAIL=1
+          fi
+
+          echo "Checking non-test tracked files for API keys (AQ. / AIza)..."
+          API_KEY_HITS="$(git grep -n -E -e 'AQ\.[A-Za-z0-9._-]{20,}|AIza[0-9A-Za-z_-]{35}' -- \
+            ':!*Test.kt' ':!*/src/test/*' ':!*/src/androidTest/*' ':!.github/workflows/android-ci.yml' || true)"
+          if [ -n "$API_KEY_HITS" ]; then
+            echo "::error::Potential hardcoded API key detected in non-test file(s):"
+            echo "$API_KEY_HITS"
+            FAIL=1
+          fi
+
+          echo "Checking non-test tracked files for private key headers..."
+          # Allowlist CalculatorsCryptoEngine.kt (dynamically formats generated cert/CSR PEM output)
+          PK_HITS="$(git grep -n -E -e '-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----' -- \
+            ':!*Test.kt' ':!*/src/test/*' ':!*/src/androidTest/*' \
+            ':!feature/probe/src/main/kotlin/in/enterweb/slinger/feature/probe/engine/CalculatorsCryptoEngine.kt' \
+            ':!.github/workflows/android-ci.yml' || true)"
+          if [ -n "$PK_HITS" ]; then
+            echo "::error::Private key header detected in non-test file(s):"
+            echo "$PK_HITS"
+            FAIL=1
+          fi
+
+          if [ "$FAIL" -ne 0 ]; then
+            exit 1
+          fi
+          echo "Hygiene checks passed."
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure Android SDK 37 platform is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_HOME:-}" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+            if [ ! -d "$ANDROID_HOME/platforms/android-37" ]; then
+              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37"
+            fi
+          fi
+
+      - name: Run unit tests, release lint, and debug APK build
+        shell: bash
+        run: |
+          ./gradlew \
+            -Dorg.gradle.java.home="$JAVA_HOME" \
+            testDebugUnitTest :app:lintRelease :app:assembleDebug \
+            --no-daemon --console=plain
+
+      - name: Upload Release Lint Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-results-release
+          path: app/build/reports/lint-results-release.html
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload JUnit XML Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-test-results-debug
+          path: "**/build/test-results/testDebugUnitTest/*.xml"
+          if-no-files-found: warn
+          retention-days: 14
+
+  companion-agent-check:
+    name: Companion Agent (Go Vet & Test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for companion-agent/go.mod
+        id: check_go
+        shell: bash
+        run: |
+          if [ -f companion-agent/go.mod ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Go
+        if: steps.check_go.outputs.exists == 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: companion-agent/go.mod
+          cache: false
+
+      - name: Run go vet and go test
+        if: steps.check_go.outputs.exists == 'true'
+        working-directory: companion-agent
+        run: |
+          go vet ./...
+          go test ./...

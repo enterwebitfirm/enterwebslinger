@@ -1,0 +1,124 @@
+Enterweb Slinger (in.enterweb.slinger)
+Copyright (c) 2026 Enterweb. All rights reserved.
+
+This product includes or depends on third-party software components governed by
+their own respective licenses. The attributions below reflect the dependencies
+declared in gradle/libs.versions.toml and license headers present in source
+files as of version 1.0.0.
+
+================================================================================
+1. Terminal Emulator, Local Shell & Termux Bridge Source Files (Apache-2.0)
+================================================================================
+
+The following source files under feature/operate/ carry the header:
+  "Copyright (C) 2026 Enterweb & The Android Open Source Project"
+  Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0):
+
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/engine/LocalShellEngine.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/compose/SlingerTerminalView.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/emulator/TerminalBuffer.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/emulator/TerminalColors.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/emulator/TerminalEmulator.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/emulator/TerminalRow.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/emulator/TerminalSession.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/terminal/view/TerminalView.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/tools/TermuxBridgeScreen.kt
+  - feature/operate/src/main/kotlin/in/enterweb/slinger/feature/operate/tools/TermuxBridgeViewModel.kt
+  - feature/operate/src/test/kotlin/in/enterweb/slinger/feature/operate/engine/LocalShellEngineTest.kt
+  - feature/operate/src/test/kotlin/in/enterweb/slinger/feature/operate/terminal/TerminalEmulatorTest.kt
+  - feature/operate/src/test/kotlin/in/enterweb/slinger/feature/operate/tools/TermuxBridgeViewModelTest.kt
+
+Note: Termux interoperability (localhost SSH :8022 and optional
+com.termux.permission.RUN_COMMAND IPC) connects to an externally installed
+Termux application (Apache-2.0 / GPLv3 ecosystem); no GPL-licensed Termux
+source code is bundled in this repository.
+
+================================================================================
+2. Core Runtime & Protocol Libraries (from gradle/libs.versions.toml)
+================================================================================
+
+Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+--------------------------------------------------------------------------------
+- AndroidX / Jetpack Libraries (core-ktx, lifecycle, activity-compose,
+  navigation-compose, window, biometric-ktx, work-runtime-ktx, room, glance,
+  camerax, concurrent-futures-ktx, hilt-navigation-compose, hilt-work,
+  Compose BOM, Material 3, Material 3 Adaptive, material-icons-extended)
+  Copyright (C) The Android Open Source Project
+- Kotlin Standard Library, Kotlin Gradle Plugin, kotlinx-coroutines,
+  kotlinx-serialization-json
+  Copyright (C) JetBrains s.r.o. and Kotlin Programming Language contributors
+- Kotlin Symbol Processing (KSP)
+  Copyright (C) Google LLC
+- Hilt / Dagger (com.google.dagger:hilt-android, hilt-compiler)
+  Copyright (C) The Dagger Authors / Google LLC
+- Guava (com.google.guava:guava)
+  Copyright (C) The Guava Authors / Google LLC
+- OkHttp & Logging Interceptor (com.squareup.okhttp3:okhttp)
+  Copyright (C) Square, Inc.
+- Ktor Client & Server (io.ktor:ktor-*)
+  Copyright (C) JetBrains s.r.o.
+- SSHJ (com.hierynomus:sshj) and SMBJ (com.hierynomus:smbj)
+  Copyright (C) Hierynomus / SSHJ & SMBJ contributors
+- SNMP4J (org.snmp4j:snmp4j)
+  Copyright (C) Frank Fock & Jochen Katz (SNMP4J)
+- Apache Commons Net (commons-net:commons-net)
+  Copyright (C) The Apache Software Foundation
+- WireGuard Android Tunnel Library (com.wireguard.android:tunnel)
+  Copyright (C) WireGuard LLC / Jason A. Donenfeld
+- AppAuth for Android (net.openid:appauth)
+  Copyright (C) The AppAuth for Android Authors / OpenID Foundation
+- gRPC Java (io.grpc:grpc-protobuf, grpc-okhttp, grpc-stub)
+  Copyright (C) The gRPC Authors
+- UnboundID LDAP SDK for Java (com.unboundid:unboundid-ldapsdk)
+  Copyright (C) Ping Identity Corporation
+  (Multi-licensed under Apache-2.0 / GPLv2 / LGPLv2.1; elected under Apache-2.0)
+
+MIT / Bouncy Castle License
+--------------------------------------------------------------------------------
+- Bouncy Castle Crypto APIs (org.bouncycastle:bcprov-jdk18on, bcpkix-jdk18on)
+  Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
+  License: Bouncy Castle License (MIT-style)
+- usb-serial-for-android (com.github.mik3y:usb-serial-for-android)
+  Copyright (c) Mike Wakerly / usb-serial-for-android contributors
+  License: MIT License
+
+BSD / Eclipse Distribution & Public Licenses
+--------------------------------------------------------------------------------
+- Eclipse JGit (org.eclipse.jgit:org.eclipse.jgit)
+  Copyright (c) Eclipse Foundation and contributors
+  License: Eclipse Distribution License v1.0 (BSD 3-Clause)
+- Eclipse Paho MQTT Client (org.eclipse.paho:org.eclipse.paho.client.mqttv3)
+  Copyright (c) Eclipse Foundation and contributors
+  License: Eclipse Public License v2.0 / Eclipse Distribution License v1.0
+
+Proprietary Binary SDKs (Separate Terms)
+--------------------------------------------------------------------------------
+- Google ML Kit (com.google.mlkit:text-recognition, barcode-scanning)
+  Copyright (c) Google LLC
+  Governed by the Google ML Kit Terms of Service and Android Software
+  Development Kit License Agreement (on-device inference only).
+
+================================================================================
+3. Test-Only Dependencies (Not Shipped in Release Binaries)
+================================================================================
+- JUnit 4 (junit:junit) — Eclipse Public License v1.0
+- Mockito (org.mockito:mockito-core) — MIT License
+- Robolectric (org.robolectric:robolectric) — MIT License
+- kotlinx-coroutines-test — Apache License, Version 2.0
+- AndroidX Test (ext:junit, runner, ui-test-junit4, ui-test-manifest) — Apache-2.0
+
+================================================================================
+4. Companion Agent (companion-agent/)
+================================================================================
+- Go Standard Library (Go 1.22, module enterweb.in/slinger/companion)
+  Copyright (c) The Go Authors
+  License: BSD 3-Clause License (https://go.dev/LICENSE)
+
+================================================================================
+5. Packaging Note
+================================================================================
+Full license texts for individual Maven artifacts are distributed with their
+upstream projects and repositories. Android packaging excludes redundant
+META-INF/LICENSE* and META-INF/NOTICE* collisions in build-logic; retain this
+NOTICE file with source distributions and link to open-source disclosures from
+the published application or product documentation as required by each license.

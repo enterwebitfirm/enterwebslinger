@@ -1,0 +1,30 @@
+# Default owner for the entire Enterweb Slinger repository.
+# Replace @enterwebitfirm with dedicated GitHub team slugs once created
+# (for example @enterwebitfirm/android-core or @enterwebitfirm/security).
+*                                   @enterwebitfirm
+
+# ------------------------------------------------------------------------------
+# Security-Sensitive Modules & Vault / Crypto / Redaction Boundaries
+# Uncomment and assign team slug once created:
+# /core/security/                   @enterwebitfirm/security
+# /feature/auth/                    @enterwebitfirm/security
+# /companion-agent/                 @enterwebitfirm/security
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+# Build, Signing, Manifest & R8/ProGuard Configuration
+# Uncomment and assign team slug once created:
+# /build-logic/                     @enterwebitfirm/android-core
+# /gradle/libs.versions.toml        @enterwebitfirm/android-core
+# /gradle.properties                @enterwebitfirm/android-core
+# /app/build.gradle.kts             @enterwebitfirm/android-core @enterwebitfirm/security
+# /app/src/main/AndroidManifest.xml @enterwebitfirm/android-core @enterwebitfirm/security
+# /app/src/main/res/xml/network_security_config.xml @enterwebitfirm/security
+# /app/proguard-rules.pro           @enterwebitfirm/android-core
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+# CI / CD & Repository Governance
+# Uncomment and assign team slug once created:
+# /.github/                         @enterwebitfirm/android-core @enterwebitfirm/security
+# ------------------------------------------------------------------------------

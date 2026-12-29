@@ -1,0 +1,60 @@
+name: Feature Request
+description: Propose a new diagnostic tool, protocol integration, or workflow enhancement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & Proposal
+      description: Describe the operational problem and the proposed feature.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_hub
+    attributes:
+      label: Target Hub
+      options:
+        - Pulse
+        - Probe
+        - Operate
+        - Defend
+        - AIOps
+        - Settings & System
+        - Core / Platform
+        - Companion Agent (Go)
+    validations:
+      required: true
+
+  - type: input
+    id: protocol_vendor
+    attributes:
+      label: Protocol / Vendor
+      description: Specify the protocol, RFC, hardware, or vendor API (if applicable).
+      placeholder: "e.g., SNMPv3, BGP EVPN, MikroTik RouterOS 7, Fortinet FortiOS"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: connectivity_requirement
+    attributes:
+      label: Offline vs. Online Requirement
+      options:
+        - Fully offline / air-gapped capable
+        - Local LAN only (ACCESS_LOCAL_NETWORK)
+        - Optional external API / internet
+        - Requires companion-agent (root/Layer-2)
+    validations:
+      required: true
+
+  - type: textarea
+    id: security_writegate_impact
+    attributes:
+      label: Security & Write-Gate Impact
+      description: |
+        Does this feature mutate remote/local state (requiring `WriteGateController` + `BiometricPrompt`),
+        store credentials (`CredentialVault`), expose secrets (`SecureScreenEffect`), or send data to Cloud AI (`PiiRedactionProxy`)?
+        Does it require any new Android permissions?
+    validations:
+      required: true

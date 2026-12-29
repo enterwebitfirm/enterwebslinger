@@ -1,0 +1,219 @@
+[
+  {
+    "vendor": "Cisco",
+    "category": "Interfaces",
+    "description": "Display summary status and IPv4/IPv6 addresses of all interfaces",
+    "command": "show ip interface brief\nshow ipv6 interface brief",
+    "explanation": "Quickly inspects operational UP/DOWN status and assigned layer-3 IP addresses."
+  },
+  {
+    "vendor": "Cisco",
+    "category": "Routing",
+    "description": "Inspect active IPv4 routing table and default gateway",
+    "command": "show ip route",
+    "explanation": "Verifies static, OSPF, and BGP routes installed in the RIB."
+  },
+  {
+    "vendor": "Cisco",
+    "category": "Routing",
+    "description": "Check BGP neighbor states, prefixes received, and uptime",
+    "command": "show ip bgp summary",
+    "explanation": "Diagnoses BGP peering status, active prefixes, and state changes (Idle, Connect, Established)."
+  },
+  {
+    "vendor": "Cisco",
+    "category": "VLAN",
+    "description": "List all configured VLANs and assigned access/trunk ports",
+    "command": "show vlan brief\nshow interfaces trunk",
+    "explanation": "Verifies 802.1Q trunk encapsulations and native VLAN mismatches."
+  },
+  {
+    "vendor": "Cisco",
+    "category": "Diagnostics",
+    "description": "Run packet capture directly on a physical or SVI interface",
+    "command": "monitor capture CAP1 interface GigabitEthernet0/1 both match any\nmonitor capture CAP1 start",
+    "explanation": "Captures raw wire packets directly on device buffer for troubleshooting."
+  },
+  {
+    "vendor": "Cisco",
+    "category": "Firewall",
+    "description": "View access-list hit counters and denied packets",
+    "command": "show access-lists",
+    "explanation": "Identifies packets dropped or permitted by specific ACL ACE rules."
+  },
+  {
+    "vendor": "Junos",
+    "category": "Interfaces",
+    "description": "Display concise interface state, physical link, and addresses",
+    "command": "show interfaces terse",
+    "explanation": "Checks Admin and Link states along with family inet/inet6 addresses."
+  },
+  {
+    "vendor": "Junos",
+    "category": "Routing",
+    "description": "Display routing table and next-hop interfaces",
+    "command": "show route\nshow route 0.0.0.0/0 exact",
+    "explanation": "Verifies active next-hop selection and routing table protocol sources."
+  },
+  {
+    "vendor": "Junos",
+    "category": "Routing",
+    "description": "Check BGP peer summary, session uptime, and received routes",
+    "command": "show bgp summary",
+    "explanation": "Diagnoses BGP states and verifies active prefix exchange."
+  },
+  {
+    "vendor": "Junos",
+    "category": "Firewall",
+    "description": "View active security policies and hit counts",
+    "command": "show security policies from-zone trust to-zone untrust detail",
+    "explanation": "Displays firewall rule match criteria, session count, and permit/drop actions."
+  },
+  {
+    "vendor": "Junos",
+    "category": "VPN",
+    "description": "Check IKE Phase 1 and IPsec Phase 2 Security Associations",
+    "command": "show security ike security-associations\nshow security ipsec security-associations",
+    "explanation": "Diagnoses IPsec site-to-site tunnel negotiation states and SPIs."
+  },
+  {
+    "vendor": "FortiOS",
+    "category": "Interfaces",
+    "description": "Inspect physical link speed, duplex, and error counters",
+    "command": "get system interface physical",
+    "explanation": "Identifies CRC errors, link speed drops, and interface flapping."
+  },
+  {
+    "vendor": "FortiOS",
+    "category": "Firewall",
+    "description": "Filter and display active stateful session table entries",
+    "command": "diagnose sys session filter dst <targetIp>\ndiagnose sys session list",
+    "explanation": "Displays source NAT, destination NAT, and firewall policy ID handling traffic."
+  },
+  {
+    "vendor": "FortiOS",
+    "category": "VPN",
+    "description": "List active IKE gateways and IPsec phase 2 tunnels",
+    "command": "diagnose vpn ike gateway list\ndiagnose vpn tunnel list",
+    "explanation": "Verifies VPN tunnel uptime, dead peer detection (DPD), and packet rx/tx counts."
+  },
+  {
+    "vendor": "FortiOS",
+    "category": "Diagnostics",
+    "description": "Live packet sniffer with detailed Ethernet and IP headers",
+    "command": "diagnose sniffer packet <interface> 'host <targetIp>' 4 0 l",
+    "explanation": "Outputs timestamps, layer-3 IP headers, TCP flags, and ports."
+  },
+  {
+    "vendor": "PAN-OS",
+    "category": "Interfaces",
+    "description": "Show hardware counters and interface error statistics",
+    "command": "show interface <interfaceName>",
+    "explanation": "Displays packet rates, MTU, duplex, and link operational state."
+  },
+  {
+    "vendor": "PAN-OS",
+    "category": "Firewall",
+    "description": "Filter active firewall sessions by destination IP or port",
+    "command": "show session all filter destination <targetIp>",
+    "explanation": "Checks application identification (App-ID), security rule match, and session state."
+  },
+  {
+    "vendor": "PAN-OS",
+    "category": "VPN",
+    "description": "Show IKE and IPsec tunnel security associations",
+    "command": "show vpn ike-sa\nshow vpn ipsec-sa",
+    "explanation": "Displays phase 1 and phase 2 negotiation states and lifetime remaining."
+  },
+  {
+    "vendor": "RouterOS",
+    "category": "Interfaces",
+    "description": "Print all physical interfaces and link status",
+    "command": "/interface print detail",
+    "explanation": "Shows interface running state, MTU, MAC address, and packet counts."
+  },
+  {
+    "vendor": "RouterOS",
+    "category": "Routing",
+    "description": "Display IPv4 routing table and active gateways",
+    "command": "/ip route print detail",
+    "explanation": "Lists active (A), dynamic (D), and connected (C) routes with distance and gateway reachability."
+  },
+  {
+    "vendor": "RouterOS",
+    "category": "Firewall",
+    "description": "Show firewall filter rules and packet/byte counters",
+    "command": "/ip firewall filter print stats",
+    "explanation": "Verifies packet drop counts on input, forward, and output chains."
+  },
+  {
+    "vendor": "RouterOS",
+    "category": "Diagnostics",
+    "description": "Real-time interface traffic monitor (Torch)",
+    "command": "/tool torch interface=<interfaceName>",
+    "explanation": "Monitors active protocol, port, and IP throughput per stream."
+  },
+  {
+    "vendor": "Linux",
+    "category": "Interfaces",
+    "description": "Show network devices, IP addresses, and link status",
+    "command": "ip -c a\nip -s link show",
+    "explanation": "Displays IP addresses with CIDR mask, MTU, carrier state, and RX/TX errors."
+  },
+  {
+    "vendor": "Linux",
+    "category": "Routing",
+    "description": "Display kernel routing table and default gateway",
+    "command": "ip route show",
+    "explanation": "Verifies active default route via metric and gateway IP."
+  },
+  {
+    "vendor": "Linux",
+    "category": "Diagnostics",
+    "description": "Display listening TCP/UDP sockets and process names",
+    "command": "ss -tulpn",
+    "explanation": "Checks open listening ports, PID, and bound socket addresses."
+  },
+  {
+    "vendor": "Linux",
+    "category": "Diagnostics",
+    "description": "Live packet capture on specific interface with filter",
+    "command": "tcpdump -i <interface> -nn -s0 -c 100 'port 80 or port 443'",
+    "explanation": "Captures raw packets without DNS resolution for fast network analysis."
+  },
+  {
+    "vendor": "Linux",
+    "category": "VPN",
+    "description": "Show WireGuard tunnel status, handshake time, and transfer",
+    "command": "wg show",
+    "explanation": "Verifies peer public keys, endpoint IPs, latest handshake, and transferred bytes."
+  },
+  {
+    "vendor": "PowerShell",
+    "category": "Diagnostics",
+    "description": "Test TCP port connectivity and display ping/route resolution",
+    "command": "Test-NetConnection -ComputerName <targetHost> -Port <portNumber>",
+    "explanation": "Performs TCP synthetic handshake and measures latency and routing."
+  },
+  {
+    "vendor": "PowerShell",
+    "category": "Interfaces",
+    "description": "Get detailed IPv4/IPv6 interface and DNS configuration",
+    "command": "Get-NetIPConfiguration -All",
+    "explanation": "Outputs interface alias, IPv4 default gateway, and DNS servers."
+  },
+  {
+    "vendor": "PowerShell",
+    "category": "Diagnostics",
+    "description": "Query DNS records for a hostname with specific record type",
+    "command": "Resolve-DnsName -Name <domainName> -Type A",
+    "explanation": "Resolves DNS queries and displays TTL, Section, and IP address."
+  },
+  {
+    "vendor": "PowerShell",
+    "category": "Firewall",
+    "description": "List enabled Windows Defender Firewall inbound rules",
+    "command": "Get-NetFirewallRule -Enabled True -Direction Inbound | Select-Object Name, DisplayName, Action",
+    "explanation": "Audits active open inbound ports on Windows server/client endpoints."
+  }
+]
